@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TECH Tokyo — International Innovation Programs</title>
+  <meta name="description" content="TECH Tokyo is the flagship Tokyo hub of International Innovation Programs (IIP), connecting global universities, corporate R&amp;D teams, and startups across 9 international cities.">
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-light: #ffffff;
+      --surface-dark: #141414;
+      --ink-dark: #0a0a0a;
+      --ink-light: #f5f5f3;
+      --muted-dark: #8e8e93;
+      --muted-light: #52525b;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-light: rgba(10, 10, 10, 0.14);
+      --accent: #ff3b1f;
+      --max: 1320px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .brand-main {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink-light); }
+
+    .nav-cta {
+      padding: 0.65rem 1.25rem;
+      background: var(--ink-light);
+      color: var(--ink-dark) !important;
+      font-weight: 700;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #ffffff !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(4.5rem, 11vw, 8.5rem) 0 clamp(3rem, 7vw, 5rem);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      color: var(--muted-dark);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-light);
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8.2vw, 7.2rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      margin: 0 0 2.5rem;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: end;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+      line-height: 1.45;
+      color: #c7c7cc;
+      max-width: 48ch;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover { background: #e02d12; }
+
+    .btn-outline {
+      border: 1px solid var(--line-dark);
+      color: var(--ink-light);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-light);
+    }
+
+    /* Infinite Marquee */
+    .marquee {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+      padding: 1.25rem 0;
+      background: var(--surface-dark);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scroll-left 32s linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      padding-right: 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .marquee-sep { color: var(--accent); }
+
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Light Editorial Band */
+    .light-band {
+      background: var(--bg-light);
+      color: var(--ink-dark);
+      padding: clamp(4.5rem, 9vw, 8rem) 0;
+    }
+
+    .band-header {
+      display: grid;
+      grid-template-columns: 0.35fr 0.65fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+      align-items: start;
+    }
+
+    .band-header .mono { color: var(--accent); font-weight: 700; }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.8vw, 4rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    /* Interactive Numbered Rows (dd.nyc style) */
+    .track-list {
+      border-top: 1px solid var(--line-light);
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.2fr 48px;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem 1.25rem;
+      border-bottom: 1px solid var(--line-light);
+      transition: background 0.25s ease, color 0.25s ease, padding 0.25s ease;
+    }
+
+    .track-row:hover {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .track-num {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .track-title {
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .track-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--muted-light);
+      transition: color 0.25s ease;
+    }
+
+    .track-row:hover .track-desc { color: #b5b5bd; }
+
+    .track-arrow {
+      font-size: 1.5rem;
+      text-align: right;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .track-row:hover .track-arrow {
+      transform: translateX(6px);
+      color: var(--accent);
+    }
+
+    /* Dark Global Hub Grid */
+    .dark-band {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: clamp(4.5rem, 9vw, 8rem) 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-dark);
+      border-left: 1px solid var(--line-dark);
+    }
+
+    .hub-cell {
+      padding: 2.25rem;
+      border-right: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      transition: background 0.25s ease;
+    }
+
+    .hub-cell:hover { background: var(--surface-dark); }
+
+    .hub-cell.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .hub-cell.active .mono { color: rgba(255, 255, 255, 0.85); }
+
+    .hub-city {
+      font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 1rem 0 0;
+    }
+
+    .hub-cell .mono { color: var(--muted-dark); }
+
+    /* Portal Split Section */
+    .portal-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-top: 5rem;
+      padding-top: 5rem;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .portal-frame {
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line-dark);
+      background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted-dark);
+      position: relative;
+    }
+
+    .portal-frame::after {
+      content: "LIVE LINK • 0.1s LATENCY";
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      background: var(--accent);
+      color: #ffffff;
+      padding: clamp(4.5rem, 9vw, 7rem) 0;
+    }
+
+    .footer-cta h2 {
+      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      margin-bottom: 2rem;
+    }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover { background: #1f1f1f; }
+
+    .site-footer {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--line-dark);
+      padding: 2rem 0;
+      color: var(--muted-dark);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-bottom, .band-header, .portal-split {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions { justify-content: flex-start; }
+      .track-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .track-arrow { display: none; }
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-main">TECH TOKYO</span>
+        <span class="mono" style="color: var(--muted-dark);">IIP</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#programs">Programs</a>
+        <a href="#network">Global Hubs</a>
+        <a href="#portal">Portal</a>
+        <a href="#contact" class="nav-cta">Partner With Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta mono">
+          <span class="status-pill">Shibuya Sakura Stage &middot; Flagship Hub</span>
+          <span>Part of International Innovation Programs</span>
+        </div>
+
+        <h1>TOKYO.<br>CONNECTED<br><span class="accent">GLOBALLY.</span></h1>
+
+        <div class="hero-bottom">
+          <p class="hero-sub">
+            The Tokyo hub of <strong>International Innovation Programs</strong>—linking Japanese enterprise, world-leading universities, and emerging startups across 9 global innovation corridors.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-accent">Start a Conversation &rarr;</a>
+            <a href="#network" class="btn btn-outline">9 Global Hubs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Global innovation hub cities">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Tokyo</span><span class="marquee-sep">&bull;</span>
+          <span>Seoul</span><span class="marquee-sep">&bull;</span>
+          <span>Taipei</span><span class="marquee-sep">&bull;</span>
+          <span>Boston</span><span class="marquee-sep">&bull;</span>
+          <span>Silicon Valley</span><span class="marquee-sep">&bull;</span>
+          <span>Montreal</span><span class="marquee-sep">&bull;</span>
+          <span>Monterrey</span><span class="marquee-sep">&bull;</span>
+          <span>Madrid</span><span class="marquee-sep">&bull;</span>
+          <span>Bogot&aacute;</span><span class="marquee-sep">&bull;</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Tokyo</span><span class="marquee-sep">&bull;</span>
+          <span>Seoul</span><span class="marquee-sep">&bull;</span>
+          <span>Taipei</span><span class="marquee-sep">&bull;</span>
+          <span>Boston</span><span class="marquee-sep">&bull;</span>
+          <span>Silicon Valley</span><span class="marquee-sep">&bull;</span>
+          <span>Montreal</span><span class="marquee-sep">&bull;</span>
+          <span>Monterrey</span><span class="marquee-sep">&bull;</span>
+          <span>Madrid</span><span class="marquee-sep">&bull;</span>
+          <span>Bogot&aacute;</span><span class="marquee-sep">&bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="programs" class="light-band">
+      <div class="container">
+        <div class="band-header reveal">
+          <span class="mono">01 / Operating Model</span>
+          <h2>One platform built for corporate speed and academic rigor.</h2>
+        </div>
+
+        <div class="track-list">
+          <a href="#contact" class="track-row reveal">
+            <span class="track-num">01</span>
+            <h3 class="track-title">For Corporations</h3>
+            <p class="track-desc">Custom executive education, direct R&amp;D collaboration with global university labs, and curated deep-tech scouting across 9 international hubs.</p>
+            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#contact" class="track-row reveal">
+            <span class="track-num">02</span>
+            <h3 class="track-title">For Universities</h3>
+            <p class="track-desc">A permanent foothold in Tokyo for executive cohorts, faculty seminars, warm enterprise introductions, and cross-border video portal hosting.</p>
+            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a href="#contact" class="track-row reveal">
+            <span class="track-num">03</span>
+            <h3 class="track-title">For Ventures &amp; Alumni</h3>
+            <p class="track-desc">Closed-door roundtables, founder-to-corporate briefings, and global alumni gatherings at Shibuya Sakura Stage.</p>
+            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="network" class="dark-band">
+      <div class="container">
+        <div class="band-header reveal">
+          <span class="mono" style="color: var(--accent);">02 / Global Network</span>
+          <h2>Nine cities. Three continents. One connected corridor.</h2>
+        </div>
+
+        <div class="hub-grid reveal">
+          <div class="hub-cell active">
+            <span class="mono">Active Flagship &middot; Asia-Pacific</span>
+            <div class="hub-city">Tokyo</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; Asia-Pacific</span>
+            <div class="hub-city">Seoul</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; Asia-Pacific</span>
+            <div class="hub-city">Taipei</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; North America</span>
+            <div class="hub-city">Boston</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; North America</span>
+            <div class="hub-city">Silicon Valley</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; North America</span>
+            <div class="hub-city">Montreal</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; North America</span>
+            <div class="hub-city">Monterrey</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; Europe</span>
+            <div class="hub-city">Madrid</div>
+          </div>
+          <div class="hub-cell">
+            <span class="mono">Opening &middot; South America</span>
+            <div class="hub-city">Bogot&aacute;</div>
+          </div>
+        </div>
+
+        <div id="portal" class="portal-split reveal">
+          <div>
+            <span class="mono" style="color: var(--accent);">03 / Shibuya Sakura Stage</span>
+            <h2 style="margin: 1rem 0 1.25rem;">Presence without the flight.</h2>
+            <p style="color: #b5b5bd; font-size: 1.05rem; line-height: 1.65; margin: 0 0 2rem;">
+              Life-sized, zero-latency video portals link our Shibuya hub directly to partner campuses and sister IIP cities—turning cross-border workshops, office hours, and pitch days into natural, face-to-face conversations.
+            </p>
+            <a href="#contact" class="btn btn-outline">Book a Portal Session &rarr;</a>
+          </div>
+          <div class="portal-frame" role="img" aria-label="Placeholder for Shibuya Sakura Stage portal photograph">
+            <span class="mono">Replace with optimized WebP (1200&times;900)</span>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Shibuya Sakura Stage Portal Space</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="footer-cta">
+      <div class="container">
+        <span class="mono" style="display: block; margin-bottom: 1.25rem; opacity: 0.85;">Let’s Build Together</span>
+        <h2>Bring your cohort,<br>lab, or venture<br>to Tokyo.</h2>
+        <a href="mailto:hello@tech-tokyo.org" class="btn btn-dark">Schedule an Intro Call &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap mono">
+      <div>&copy; 2026 TECH Tokyo &middot; International Innovation Programs</div>
+      <div><a href="mailto:hello@tech-tokyo.org">hello@tech-tokyo.org</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
