@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TECH Tokyo — International Innovation Programs</title>
-  <meta name="description" content="TECH Tokyo is the flagship Tokyo hub of International Innovation Programs (IIP), connecting global universities, corporate R&amp;D teams, and startups across 9 international cities.">
+  <title>IIPco | International Innovation Programs Co</title>
+  <meta name="description" content="IIPco is a public benefit company that creates and manages international innovation programs for leading corporations and universities.">
   <style>
     :root {
-      --bg-dark: #0a0a0a;
-      --bg-light: #ffffff;
-      --surface-dark: #141414;
-      --ink-dark: #0a0a0a;
-      --ink-light: #f5f5f3;
-      --muted-dark: #8e8e93;
-      --muted-light: #52525b;
-      --line-dark: rgba(255, 255, 255, 0.14);
-      --line-light: rgba(10, 10, 10, 0.14);
-      --accent: #ff3b1f;
+      --ink: #111111;
+      --paper: #f4f3ef;
+      --white: #ffffff;
+      --muted: #696967;
+      --line: rgba(17, 17, 17, 0.15);
+      --line-dark: rgba(255, 255, 255, 0.16);
+      --accent: #ff4d2e;
+      --blue: #164b66;
       --max: 1320px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -24,471 +22,422 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
-      font-family: var(--sans);
-      background: var(--bg-dark);
-      color: var(--ink-light);
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
-
+    button, input, textarea, select { font: inherit; }
     .container {
       width: 100%;
       max-width: var(--max);
       margin: 0 auto;
-      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      padding-inline: clamp(1.25rem, 4vw, 3rem);
     }
-
     .mono {
       font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
     }
 
-    /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(10, 10, 10, 0.88);
-      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-dark);
+      background: rgba(17, 17, 17, 0.92);
+      backdrop-filter: blur(14px);
     }
-
     .nav-wrap {
       display: flex;
+      height: 76px;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
     }
-
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .brand-main {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.04em;
-    }
-
-    .brand-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-
-    .nav-links {
-      display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 0.7rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
-
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 13px 0 0 rgba(255, 77, 46, 0.45);
+      margin-right: 13px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; }
     .nav-links a {
+      color: #aaa;
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--muted-dark);
-      transition: color 0.2s ease;
     }
-
-    .nav-links a:hover { color: var(--ink-light); }
-
-    .nav-cta {
-      padding: 0.65rem 1.25rem;
-      background: var(--ink-light);
-      color: var(--ink-dark) !important;
-      font-weight: 700;
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .nav-cta {
       border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease !important;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0.7rem 1.15rem;
     }
+    .nav-links .nav-cta:hover { background: var(--accent); color: var(--white); }
 
-    .nav-cta:hover {
-      background: var(--accent);
-      color: #ffffff !important;
-    }
-
-    /* Hero */
     .hero {
-      padding: clamp(4.5rem, 11vw, 8.5rem) 0 clamp(3rem, 7vw, 5rem);
+      min-height: 650px;
       border-bottom: 1px solid var(--line-dark);
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0 4.5rem;
     }
-
     .hero-meta {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-      color: var(--muted-dark);
+      margin-bottom: 3rem;
+      color: #aaa;
     }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--ink-light);
-    }
-
-    .status-pill::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      border-radius: 50%;
-    }
-
+    .hero-meta strong { color: var(--white); }
     h1 {
-      font-size: clamp(3rem, 8.2vw, 7.2rem);
-      font-weight: 800;
-      line-height: 0.94;
-      letter-spacing: -0.045em;
+      max-width: 1050px;
       margin: 0 0 2.5rem;
+      font-size: clamp(3.2rem, 8.2vw, 7.4rem);
+      line-height: 0.88;
+      letter-spacing: -0.065em;
     }
-
-    h1 .accent { color: var(--accent); }
-
+    h1 span { color: var(--accent); }
     .hero-bottom {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 2.5rem;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
       align-items: end;
-      padding-top: 2rem;
       border-top: 1px solid var(--line-dark);
+      padding-top: 2rem;
     }
-
     .hero-sub {
-      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
-      line-height: 1.45;
-      color: #c7c7cc;
-      max-width: 48ch;
+      max-width: 680px;
       margin: 0;
+      color: #c7c7c2;
+      font-size: clamp(1.12rem, 2vw, 1.42rem);
+      line-height: 1.5;
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 1rem;
-    }
-
+    .hero-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.75rem; }
     .btn {
       display: inline-flex;
+      min-height: 48px;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 1rem 1.75rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.9rem 1.35rem;
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      border-radius: 999px;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: 0.2s ease;
     }
-
     .btn:hover { transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: var(--white); }
+    .btn-outline { border-color: var(--line-dark); }
+    .btn-outline:hover { border-color: var(--white); }
 
-    .btn-accent {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-accent:hover { background: #e02d12; }
-
-    .btn-outline {
-      border: 1px solid var(--line-dark);
-      color: var(--ink-light);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--ink-light);
-    }
-
-    /* Infinite Marquee */
-    .marquee {
+    .ticker {
       overflow: hidden;
       border-bottom: 1px solid var(--line-dark);
-      padding: 1.25rem 0;
-      background: var(--surface-dark);
+      background: #191919;
+      padding: 1.35rem 0;
     }
-
-    .marquee-track {
+    .ticker-track {
       display: flex;
       width: max-content;
-      animation: scroll-left 32s linear infinite;
+      animation: ticker 34s linear infinite;
     }
-
-    .marquee-group {
+    .ticker-group {
       display: flex;
       align-items: center;
-      gap: 2.5rem;
-      padding-right: 2.5rem;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-light);
+      gap: 3.5rem;
+      padding-right: 3.5rem;
     }
-
-    .marquee-sep { color: var(--accent); }
-
-    @keyframes scroll-left {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    .customer-logo {
+      min-width: 170px;
+      color: #dcdcd7;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
     }
+    .ticker-dot { color: var(--accent); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
 
-    /* Light Editorial Band */
     .light-band {
-      background: var(--bg-light);
-      color: var(--ink-dark);
+      background: var(--paper);
+      color: var(--ink);
       padding: clamp(4.5rem, 9vw, 8rem) 0;
     }
-
     .band-header {
       display: grid;
       grid-template-columns: 0.35fr 0.65fr;
       gap: 2rem;
-      margin-bottom: 4rem;
       align-items: start;
+      margin-bottom: 3.5rem;
     }
-
     .band-header .mono { color: var(--accent); font-weight: 700; }
-
     h2 {
-      font-size: clamp(2.1rem, 4.8vw, 4rem);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.04em;
       margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
     }
-
-    /* Interactive Numbered Rows (dd.nyc style) */
-    .track-list {
-      border-top: 1px solid var(--line-light);
-    }
-
-    .track-row {
+    .value-grid {
       display: grid;
-      grid-template-columns: 80px 1fr 1.2fr 48px;
-      gap: 2rem;
-      align-items: center;
-      padding: 2.5rem 1.25rem;
-      border-bottom: 1px solid var(--line-light);
-      transition: background 0.25s ease, color 0.25s ease, padding 0.25s ease;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
-
-    .track-row:hover {
-      background: var(--bg-dark);
-      color: var(--ink-light);
-      padding-left: 2rem;
-      padding-right: 2rem;
+    .value-card {
+      min-height: 330px;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transition: 0.25s ease;
     }
-
-    .track-num {
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 700;
+    .value-card:hover { background: var(--ink); color: var(--white); }
+    .value-card .mono { color: var(--accent); }
+    .value-card h3 {
+      margin: 3.5rem 0 1rem;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -0.04em;
     }
-
-    .track-title {
-      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .value-card p {
+      max-width: 480px;
       margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
     }
+    .value-card:hover p { color: #bababa; }
 
-    .track-desc {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: var(--muted-light);
-      transition: color 0.25s ease;
-    }
-
-    .track-row:hover .track-desc { color: #b5b5bd; }
-
-    .track-arrow {
-      font-size: 1.5rem;
-      text-align: right;
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    .track-row:hover .track-arrow {
-      transform: translateX(6px);
-      color: var(--accent);
-    }
-
-    /* Dark Global Hub Grid */
     .dark-band {
-      background: var(--bg-dark);
-      color: var(--ink-light);
       padding: clamp(4.5rem, 9vw, 8rem) 0;
       border-top: 1px solid var(--line-dark);
     }
-
-    .hub-grid {
+    .dark-band .band-header .mono { color: var(--accent); }
+    .network-layout {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+    .world-map {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: #f7f7f5;
+    }
+    .world-map img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hub-list {
       border-top: 1px solid var(--line-dark);
-      border-left: 1px solid var(--line-dark);
     }
-
-    .hub-cell {
-      padding: 2.25rem;
-      border-right: 1px solid var(--line-dark);
+    .hub-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      min-height: 78px;
       border-bottom: 1px solid var(--line-dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 190px;
-      transition: background 0.25s ease;
+      padding: 0.75rem 0;
     }
-
-    .hub-cell:hover { background: var(--surface-dark); }
-
-    .hub-cell.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .hub-cell.active .mono { color: rgba(255, 255, 255, 0.85); }
-
-    .hub-city {
-      font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+    .hub-name {
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      margin: 1rem 0 0;
     }
-
-    .hub-cell .mono { color: var(--muted-dark); }
-
-    /* Portal Split Section */
-    .portal-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      margin-top: 5rem;
-      padding-top: 5rem;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .portal-frame {
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--line-dark);
-      background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-      color: var(--muted-dark);
-      position: relative;
-    }
-
-    .portal-frame::after {
-      content: "LIVE LINK • 0.1s LATENCY";
-      position: absolute;
-      bottom: 1.25rem;
-      left: 1.25rem;
+    .hub-name small {
+      display: block;
+      margin-top: 0.25rem;
+      color: #999;
       font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .hub-status {
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      color: #bbb;
+      padding: 0.45rem 0.65rem;
+      white-space: nowrap;
+    }
+    .hub-status.live { border-color: var(--accent); background: var(--accent); color: var(--white); }
+    .hub-row-link {
+      display: contents;
+    }
+    .hub-row-link:hover .hub-name { color: var(--accent); }
+
+    .office-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .office-card {
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: #1b1b1b;
+    }
+    .office-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .office-card:hover img { transform: scale(1.025); }
+    .office-card-logo {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      max-width: 210px;
+      max-height: 72px;
+      border-radius: 4px;
+      background: rgba(17,17,17,0.88);
+      padding: 0.55rem 0.7rem;
+    }
+    .office-card-logo.korea {
+      width: 150px;
+      background: var(--white);
+    }
+    .office-card-korea {
+      width: 100%;
+      height: 260px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #164b66, #092938);
+    }
+    .office-card-korea img {
+      width: 70%;
+      height: auto;
+      padding: 1.25rem;
+      background: var(--white);
     }
 
-    /* Footer CTA */
-    .footer-cta {
+    .contact-band {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--white);
       padding: clamp(4.5rem, 9vw, 7rem) 0;
     }
-
-    .footer-cta h2 {
-      font-size: clamp(2.4rem, 6vw, 5.2rem);
-      margin-bottom: 2rem;
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2rem, 7vw, 6rem);
     }
-
-    .btn-dark {
-      background: var(--bg-dark);
-      color: #ffffff;
+    .contact-copy h2 { font-size: clamp(2.7rem, 6vw, 5.2rem); }
+    .contact-copy p {
+      max-width: 440px;
+      margin: 1.5rem 0 0;
+      font-size: 1.05rem;
+      line-height: 1.65;
     }
-
-    .btn-dark:hover { background: #1f1f1f; }
-
-    .site-footer {
-      background: var(--bg-dark);
-      border-top: 1px solid var(--line-dark);
-      padding: 2rem 0;
-      color: var(--muted-dark);
-    }
-
-    .footer-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
+    .field { display: flex; flex-direction: column; gap: 0.5rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.65);
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      color: var(--white);
+      padding: 0.85rem 0;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.72); }
+    .field select option { color: var(--ink); }
+    .contact-form .btn {
+      justify-self: start;
+      border: 0;
+      background: var(--ink);
+      color: var(--white);
+      cursor: pointer;
+    }
 
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+    .site-footer {
+      border-top: 1px solid var(--line-dark);
+      background: var(--ink);
+      padding: 2rem 0;
+      color: #999;
     }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
     }
+    .footer-wrap a:hover { color: var(--white); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: 0.6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .hero-bottom, .band-header, .portal-split {
-        grid-template-columns: 1fr;
-      }
+      .hero-bottom, .band-header, .network-layout, .contact-layout { grid-template-columns: 1fr; }
       .hero-actions { justify-content: flex-start; }
-      .track-row {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-      .track-arrow { display: none; }
-      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links a:not(.nav-cta) { display: none; }
+      .world-map { min-height: 360px; }
+      .office-gallery { grid-template-columns: 1fr; }
     }
-
-    @media (max-width: 560px) {
-      .hub-grid { grid-template-columns: 1fr; }
+    @media (max-width: 620px) {
+      .nav-wrap { height: 68px; }
+      .nav-links { gap: 0; }
+      .nav-links .nav-cta { padding: 0.65rem 0.8rem; }
+      .hero { min-height: 0; }
+      .hero-meta { display: block; }
+      .hero-meta span:last-child { display: block; margin-top: 0.5rem; }
+      .value-grid, .contact-form { grid-template-columns: 1fr; }
+      .value-card { min-height: 280px; }
+      .world-map { min-height: 310px; }
+      .footer-wrap { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-main">TECH TOKYO</span>
-        <span class="mono" style="color: var(--muted-dark);">IIP</span>
+      <a class="brand" href="#" aria-label="IIPco home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>IIPco</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#programs">Programs</a>
-        <a href="#network">Global Hubs</a>
-        <a href="#portal">Portal</a>
-        <a href="#contact" class="nav-cta">Partner With Us</a>
+        <a href="#about">About</a>
+        <a href="#partners">Partners</a>
+        <a href="#network">Hubs</a>
+        <a href="#contact" class="nav-cta">Work with us</a>
       </nav>
     </div>
   </header>
@@ -497,172 +446,197 @@
     <section class="hero">
       <div class="container">
         <div class="hero-meta mono">
-          <span class="status-pill">Shibuya Sakura Stage &middot; Flagship Hub</span>
-          <span>Part of International Innovation Programs</span>
+          <span><strong>Public Benefit Company</strong> &middot; Boston, MA</span>
+          <span>Open innovation &middot; Technology transfer</span>
         </div>
-
-        <h1>TOKYO.<br>CONNECTED<br><span class="accent">GLOBALLY.</span></h1>
-
+        <h1>International<br>Innovation<br><span>Programs Co.</span></h1>
         <div class="hero-bottom">
           <p class="hero-sub">
-            The Tokyo hub of <strong>International Innovation Programs</strong>—linking Japanese enterprise, world-leading universities, and emerging startups across 9 global innovation corridors.
+            IIPco designs and operates global innovation programs that connect leading corporations and top universities through open innovation, technology transfer, and trusted local networks.
           </p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-accent">Start a Conversation &rarr;</a>
-            <a href="#network" class="btn btn-outline">9 Global Hubs</a>
+            <a class="btn btn-accent" href="#contact">Start a partnership &rarr;</a>
+            <a class="btn btn-outline" href="#network">Explore hubs</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="marquee" aria-label="Global innovation hub cities">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>Tokyo</span><span class="marquee-sep">&bull;</span>
-          <span>Seoul</span><span class="marquee-sep">&bull;</span>
-          <span>Taipei</span><span class="marquee-sep">&bull;</span>
-          <span>Boston</span><span class="marquee-sep">&bull;</span>
-          <span>Silicon Valley</span><span class="marquee-sep">&bull;</span>
-          <span>Montreal</span><span class="marquee-sep">&bull;</span>
-          <span>Monterrey</span><span class="marquee-sep">&bull;</span>
-          <span>Madrid</span><span class="marquee-sep">&bull;</span>
-          <span>Bogot&aacute;</span><span class="marquee-sep">&bull;</span>
+    <div class="ticker" id="partners" aria-label="Corporate partners">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="customer-logo">JAPAN AIRLINES</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">ROHTO Pharmaceutical</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">TERUMO</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">OJI Holdings</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">TOKYU LAND CORPORATION</span><span class="ticker-dot">&bull;</span>
         </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span>Tokyo</span><span class="marquee-sep">&bull;</span>
-          <span>Seoul</span><span class="marquee-sep">&bull;</span>
-          <span>Taipei</span><span class="marquee-sep">&bull;</span>
-          <span>Boston</span><span class="marquee-sep">&bull;</span>
-          <span>Silicon Valley</span><span class="marquee-sep">&bull;</span>
-          <span>Montreal</span><span class="marquee-sep">&bull;</span>
-          <span>Monterrey</span><span class="marquee-sep">&bull;</span>
-          <span>Madrid</span><span class="marquee-sep">&bull;</span>
-          <span>Bogot&aacute;</span><span class="marquee-sep">&bull;</span>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="customer-logo">JAPAN AIRLINES</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">ROHTO Pharmaceutical</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">TERUMO</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">OJI Holdings</span><span class="ticker-dot">&bull;</span>
+          <span class="customer-logo">TOKYU LAND CORPORATION</span><span class="ticker-dot">&bull;</span>
         </div>
       </div>
     </div>
 
-    <section id="programs" class="light-band">
+    <section class="light-band" id="about">
       <div class="container">
         <div class="band-header reveal">
-          <span class="mono">01 / Operating Model</span>
-          <h2>One platform built for corporate speed and academic rigor.</h2>
+          <span class="mono">01 / Working with IIPco</span>
+          <h2>A practical bridge between ideas, institutions, and markets.</h2>
+        </div>
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <span class="mono">For corporations</span>
+            <h3>Turn emerging technology into strategic advantage.</h3>
+            <p>Discover university research, scout global startups, structure pilots, and build tailored innovation programs with clear commercial pathways.</p>
+          </article>
+          <article class="value-card reveal">
+            <span class="mono">For universities</span>
+            <h3>Move research toward real-world impact.</h3>
+            <p>Connect with leading companies, establish international cohorts, and create enduring technology-transfer relationships across IIPco&rsquo;s hub network.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="network">
+      <div class="container">
+        <div class="band-header reveal">
+          <span class="mono">02 / Global hubs</span>
+          <h2>Local presence.<br>Worldwide reach.</h2>
+        </div>
+        <div class="network-layout">
+          <div class="world-map reveal" role="img" aria-label="Map showing IIPco innovation hubs in Boston, Silicon Valley, Monterrey, Bogota, Madrid, Seoul, Tokyo and Taipei">
+            <img src="assets/Hubs%20Map.png" alt="IIPco global hubs map">
+          </div>
+
+          <div class="hub-list reveal" aria-label="IIPco hub schedule">
+            <a class="hub-row" href="https://tech-tokyo.org/" target="_blank" rel="noopener">
+              <div class="hub-name">TECH Tokyo<small>Shibuya, Tokyo</small></div>
+              <span class="hub-status live mono">Launched Jun 2025</span>
+            </a>
+            <a class="hub-row" href="https://tech-korea.org/" target="_blank" rel="noopener">
+              <div class="hub-name">TECH Korea<small>Seoul</small></div>
+              <span class="hub-status mono">Launched Dec 2026</span>
+            </a>
+            <a class="hub-row" href="https://euro.tech-tokyo.org/" target="_blank" rel="noopener">
+              <div class="hub-name">Euro TECH Tokyo<small>Madrid</small></div>
+              <span class="hub-status mono">January 2027</span>
+            </a>
+            <div class="hub-row">
+              <div class="hub-name">Monterrey</div>
+              <span class="hub-status mono">Planned 2027</span>
+            </div>
+            <div class="hub-row">
+              <div class="hub-name">Taipei</div>
+              <span class="hub-status mono">Planned 2027</span>
+            </div>
+            <div class="hub-row">
+              <div class="hub-name">Boston</div>
+              <span class="hub-status mono">Planned 2027</span>
+            </div>
+            <div class="hub-row">
+              <div class="hub-name">Bogot&aacute;</div>
+              <span class="hub-status mono">Planned 2027</span>
+            </div>
+            <div class="hub-row">
+              <div class="hub-name">Silicon Valley</div>
+              <span class="hub-status mono">Planned 2027</span>
+            </div>
+          </div>
         </div>
 
-        <div class="track-list">
-          <a href="#contact" class="track-row reveal">
-            <span class="track-num">01</span>
-            <h3 class="track-title">For Corporations</h3>
-            <p class="track-desc">Custom executive education, direct R&amp;D collaboration with global university labs, and curated deep-tech scouting across 9 international hubs.</p>
-            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+        <div class="office-gallery reveal" aria-label="Featured IIPco hub offices">
+          <a class="office-card" href="https://tech-tokyo.org/" target="_blank" rel="noopener">
+            <img src="assets/TECHTokyo-office.png" alt="TECH Tokyo office">
+            <img class="office-card-logo" src="assets/TECH-Tokyo-Horizontal-Logo.svg" alt="TECH Tokyo">
           </a>
-
-          <a href="#contact" class="track-row reveal">
-            <span class="track-num">02</span>
-            <h3 class="track-title">For Universities</h3>
-            <p class="track-desc">A permanent foothold in Tokyo for executive cohorts, faculty seminars, warm enterprise introductions, and cross-border video portal hosting.</p>
-            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+          <a class="office-card" href="https://euro.tech-tokyo.org/" target="_blank" rel="noopener">
+            <img src="assets/EuroTECHTokyo-office.jpg" alt="Euro TECH Tokyo office">
+            <img class="office-card-logo" src="assets/Euro%20TECHTokyo%20logo.png" alt="Euro TECH Tokyo">
           </a>
-
-          <a href="#contact" class="track-row reveal">
-            <span class="track-num">03</span>
-            <h3 class="track-title">For Ventures &amp; Alumni</h3>
-            <p class="track-desc">Closed-door roundtables, founder-to-corporate briefings, and global alumni gatherings at Shibuya Sakura Stage.</p>
-            <span class="track-arrow" aria-hidden="true">&rarr;</span>
+          <a class="office-card" href="https://tech-korea.org/" target="_blank" rel="noopener" aria-label="Visit TECH Korea">
+            <div class="office-card-korea">
+              <img src="assets/tech-korea.svg" alt="TECH Korea">
+            </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="network" class="dark-band">
-      <div class="container">
-        <div class="band-header reveal">
-          <span class="mono" style="color: var(--accent);">02 / Global Network</span>
-          <h2>Nine cities. Three continents. One connected corridor.</h2>
+    <section class="contact-band" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal">
+          <span class="mono">03 / Start a conversation</span>
+          <h2>Build what comes next.</h2>
+          <p>Tell us what your organization is looking for. We will connect you with the right IIPco program lead.</p>
         </div>
-
-        <div class="hub-grid reveal">
-          <div class="hub-cell active">
-            <span class="mono">Active Flagship &middot; Asia-Pacific</span>
-            <div class="hub-city">Tokyo</div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
           </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; Asia-Pacific</span>
-            <div class="hub-city">Seoul</div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@organization.com" required>
           </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; Asia-Pacific</span>
-            <div class="hub-city">Taipei</div>
+          <div class="field">
+            <label for="organization">Organization</label>
+            <input id="organization" name="organization" type="text" autocomplete="organization" placeholder="Company or university">
           </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; North America</span>
-            <div class="hub-city">Boston</div>
+          <div class="field">
+            <label for="interest">Interest</label>
+            <select id="interest" name="interest">
+              <option>Corporate partnership</option>
+              <option>University partnership</option>
+              <option>Program partnership</option>
+              <option>General inquiry</option>
+            </select>
           </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; North America</span>
-            <div class="hub-city">Silicon Valley</div>
+          <div class="field full">
+            <label for="message">How can we help?</label>
+            <textarea id="message" name="message" placeholder="Share a little about your goals"></textarea>
           </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; North America</span>
-            <div class="hub-city">Montreal</div>
-          </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; North America</span>
-            <div class="hub-city">Monterrey</div>
-          </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; Europe</span>
-            <div class="hub-city">Madrid</div>
-          </div>
-          <div class="hub-cell">
-            <span class="mono">Opening &middot; South America</span>
-            <div class="hub-city">Bogot&aacute;</div>
-          </div>
-        </div>
-
-        <div id="portal" class="portal-split reveal">
-          <div>
-            <span class="mono" style="color: var(--accent);">03 / Shibuya Sakura Stage</span>
-            <h2 style="margin: 1rem 0 1.25rem;">Presence without the flight.</h2>
-            <p style="color: #b5b5bd; font-size: 1.05rem; line-height: 1.65; margin: 0 0 2rem;">
-              Life-sized, zero-latency video portals link our Shibuya hub directly to partner campuses and sister IIP cities—turning cross-border workshops, office hours, and pitch days into natural, face-to-face conversations.
-            </p>
-            <a href="#contact" class="btn btn-outline">Book a Portal Session &rarr;</a>
-          </div>
-          <div class="portal-frame" role="img" aria-label="Placeholder for Shibuya Sakura Stage portal photograph">
-            <span class="mono">Replace with optimized WebP (1200&times;900)</span>
-            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Shibuya Sakura Stage Portal Space</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="footer-cta">
-      <div class="container">
-        <span class="mono" style="display: block; margin-bottom: 1.25rem; opacity: 0.85;">Let’s Build Together</span>
-        <h2>Bring your cohort,<br>lab, or venture<br>to Tokyo.</h2>
-        <a href="mailto:hello@tech-tokyo.org" class="btn btn-dark">Schedule an Intro Call &rarr;</a>
+          <button class="btn" type="submit">Send inquiry &rarr;</button>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-wrap mono">
-      <div>&copy; 2026 TECH Tokyo &middot; International Innovation Programs</div>
-      <div><a href="mailto:hello@tech-tokyo.org">hello@tech-tokyo.org</a></div>
+      <div>&copy; 2026 IIPco &middot; International Innovation Programs Co</div>
+      <a href="mailto:info@iipco.group">info@iipco.group</a>
     </div>
   </footer>
 
   <script>
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          observer.unobserve(e.target);
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent("IIPco inquiry: " + data.get("interest"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\n" +
+        "Email: " + data.get("email") + "\n" +
+        "Organization: " + data.get("organization") + "\n" +
+        "Interest: " + data.get("interest") + "\n\n" +
+        data.get("message")
+      );
+      window.location.href = "mailto:info@iipco.group?subject=" + subject + "&body=" + body;
+    });
   </script>
 </body>
 </html>
